@@ -70,7 +70,7 @@ def main():
     app_info = load_app_info()
 
     release_recency = get_release_recency(
-        app_id=49520,  # Borderlands 2
+        app_id=220200,  # Kerbal Space Program
         reference_date=get_hard_coded_reference_date(),
         app_info=app_info,
         verbose=True,
