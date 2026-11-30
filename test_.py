@@ -254,9 +254,9 @@ class TestReleaseRecencyMethods(unittest.TestCase):
 
     def test_get_release_recency(self):
         delta_time_stamp = release_recency.get_release_recency(
-            app_id=49520,
+            app_id=220200,
             reference_date='2019-07-28',
-            verbose=True,  # Borderlands 2
+            verbose=True,  # Kerbal Space Program
         )
         assert delta_time_stamp > 0
 
