@@ -40,31 +40,25 @@ def get_cookie_dict(verbose=False):
 
     if verbose:
         for field in cookie:
-            print(f'{field}: {cookie[field]}')
+            print(f'Cookie field: {field}')
 
     return cookie
 
 
 def update_cookie_dict(original_cookie, dict_with_new_values, verbose=False):
-    cookie = original_cookie
+    cookie = dict(original_cookie)
 
     for field in dict_with_new_values:
         current_value = cookie[field]
         new_value = dict_with_new_values[field]
 
         if new_value != current_value:
-            print(
-                'Updating value for cookie field {} from {} to {}.'.format(
-                    field,
-                    current_value,
-                    new_value,
-                ),
-            )
+            print('Updating value for cookie field {}.'.format(field))
             cookie[field] = new_value
 
     if verbose:
         for field in cookie:
-            print(f'{field}: {cookie[field]}')
+            print(f'Cookie field: {field}')
 
     return cookie
 
@@ -94,7 +88,7 @@ def update_and_save_cookie_to_disk_if_values_changed(
             verbose=verbose,
         )
 
-        is_cookie_to_be_saved = save_steam_cookie_to_disk(
+        save_steam_cookie_to_disk(
             cookie=cookie,
             file_name_with_personal_info=file_name_with_personal_info,
         )
@@ -103,9 +97,7 @@ def update_and_save_cookie_to_disk_if_values_changed(
 
 
 def main():
-    cookie = get_cookie_dict(verbose=True)
-
-    return
+    return get_cookie_dict(verbose=True)
 
 
 if __name__ == '__main__':

@@ -1,3 +1,4 @@
+import os
 import unittest
 
 import download_inputs
@@ -9,6 +10,8 @@ import inverse_problem
 import personal_info
 import release_recency
 import utils
+
+os.environ.setdefault('STEAM_ID', '00000000000000000')
 
 
 class TestDownloadTagsMethods(unittest.TestCase):
@@ -89,6 +92,7 @@ class TestPersonalInfoMethods(unittest.TestCase):
             dict_with_new_values[field] == cookie[field]
             for field in dict_with_new_values
         )
+        assert original_cookie['hello'] == 'world'
 
     def test_update_and_save_cookie_to_disk_if_values_changed(self):
         original_cookie = {
@@ -111,6 +115,7 @@ class TestPersonalInfoMethods(unittest.TestCase):
             dict_with_new_values[field] == cookie[field]
             for field in dict_with_new_values
         )
+        assert original_cookie['sessionid'] == 'my current session'
 
 
 class TestFileUtilsMethods(unittest.TestCase):
@@ -251,6 +256,10 @@ class TestReleaseRecencyMethods(unittest.TestCase):
             date_format='%Y-%m-%d',
         )
         assert unix_time_stamp_as_int > 0
+        assert unix_time_stamp_as_int == 1564272000
+        assert (
+            release_recency.convert_str_to_unix_time_stamp('1970-01-01') == 0
+        )
 
     def test_get_release_recency(self):
         delta_time_stamp = release_recency.get_release_recency(

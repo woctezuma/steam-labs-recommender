@@ -1,10 +1,9 @@
-import requests
-
-from personal_info import (
-    get_cookie_dict,
-    update_and_save_cookie_to_disk_if_values_changed,
+from utils import (
+    download_recommender_json,
+    get_recommender_url,
+    get_session_id,
+    get_steam_id,
 )
-from utils import get_recommender_url, get_session_id, get_steam_id
 
 
 def get_recommender_results_url(steam_id=None):
@@ -41,30 +40,14 @@ def download_recommender_results(ignored_app_ids=None):
 
     url = get_recommender_results_url()
     params = get_recommender_results_request_params(ignored_app_ids=ignored_app_ids)
-    cookies = get_cookie_dict()
 
-    response = requests.get(url, params=params, cookies=cookies)
-
-    if response.status_code == 200:
-        result = response.json()
-
-        jar = dict(response.cookies)
-        update_and_save_cookie_to_disk_if_values_changed(cookies, jar)
-    else:
-        print(
-            'Download of results failed with status code {}.'.format(
-                response.status_code,
-            ),
-        )
-        result = None
+    result = download_recommender_json(url, params)
 
     return result
 
 
 def main():
-    result = download_recommender_results()
-
-    return
+    return download_recommender_results()
 
 
 if __name__ == '__main__':

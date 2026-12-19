@@ -1,5 +1,5 @@
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 from file_utils import load_app_info
 
@@ -17,8 +17,10 @@ def get_unix_time_stamp():
 def convert_str_to_unix_time_stamp(date_as_str, date_format='%Y-%m-%d'):
     # Reference: https://stackoverflow.com/a/30476450
 
-    utc_time = datetime.strptime(date_as_str, date_format)
-    unix_time_stamp = (utc_time - datetime(1970, 1, 1)).total_seconds()
+    utc_time = datetime.strptime(date_as_str, date_format).replace(
+        tzinfo=timezone.utc,
+    )
+    unix_time_stamp = utc_time.timestamp()
 
     unix_time_stamp_as_int = int(unix_time_stamp)
 
@@ -69,14 +71,12 @@ def get_hard_coded_reference_date():
 def main():
     app_info = load_app_info()
 
-    release_recency = get_release_recency(
+    return get_release_recency(
         app_id=220200,  # Kerbal Space Program
         reference_date=get_hard_coded_reference_date(),
         app_info=app_info,
         verbose=True,
     )
-
-    return
 
 
 if __name__ == '__main__':
