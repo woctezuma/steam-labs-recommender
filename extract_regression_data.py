@@ -149,19 +149,19 @@ def main():
     )
 
     for app_id in app_ids:
-        data = extract_data_with_equal_release_recency_bias(
+        extract_data_with_equal_release_recency_bias(
             app_id,
             aggregated_recommendations,
             rb_occurrences_dict,
             verbose=True,
         )
-        data = extract_data_with_equal_popularity_bias(
+        extract_data_with_equal_popularity_bias(
             app_id,
             aggregated_recommendations,
             pb_occurrences_dict,
             verbose=True,
         )
-        data = extract_data(app_id, aggregated_recommendations, verbose=True)
+        extract_data(app_id, aggregated_recommendations, verbose=True)
 
     return
 

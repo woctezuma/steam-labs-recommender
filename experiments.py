@@ -20,7 +20,7 @@ def get_app_id_for_sleeping_dogs():
     return app_id_for_sleeping_dogs
 
 
-def test_exclusion_of_a_game_outside_of_the_top_50():
+def run_exclusion_experiment():
     ignored_app_ids = load_input_app_ids()
 
     result_A = download_recommender_results(ignored_app_ids=ignored_app_ids)
@@ -45,9 +45,7 @@ def test_exclusion_of_a_game_outside_of_the_top_50():
 
 
 def main():
-    test_exclusion_of_a_game_outside_of_the_top_50()
-
-    return
+    return run_exclusion_experiment()
 
 
 if __name__ == '__main__':

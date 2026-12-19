@@ -86,15 +86,15 @@ def count_occurrences(aggregated_recommendations, verbose=False):
             num_apps = len(stats[i])
             print(f'[n = {i:2} occurrences] {num_apps:3} apps.')
 
-        total_num_apps = get_total_num_apps(stats, verbose=verbose)
+        get_total_num_apps(stats, verbose=verbose)
 
-        total_num_occurrences = get_total_num_occurrences(stats, verbose=verbose)
+        get_total_num_occurrences(stats, verbose=verbose)
 
     return stats
 
 
 def get_total_num_apps(stats, verbose=False):
-    total_num_apps = sum(len(l) for l in stats.values())
+    total_num_apps = sum(len(app_ids) for app_ids in stats.values())
 
     if verbose:
         print(f'Total: {total_num_apps:5} apps.')
@@ -103,7 +103,9 @@ def get_total_num_apps(stats, verbose=False):
 
 
 def get_total_num_occurrences(stats, verbose=False):
-    total_num_occurrences = sum(n * len(l) for (n, l) in stats.items())
+    total_num_occurrences = sum(
+        n * len(app_ids) for (n, app_ids) in stats.items()
+    )
 
     if verbose:
         print(f'Total: {total_num_occurrences:5} occurrences.')
@@ -169,7 +171,7 @@ def main():
 
     stats = count_occurrences(aggregated_recommendations, verbose=True)
 
-    app_ids, pb_occurrences_dict, rb_occurrences_dict = summarize_occurrences(
+    summarize_occurrences(
         aggregated_recommendations,
         stats,
         chosen_num_occurrences=max(stats.keys()),

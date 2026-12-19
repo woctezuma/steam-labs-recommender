@@ -1,10 +1,9 @@
-import requests
-
-from personal_info import (
-    get_cookie_dict,
-    update_and_save_cookie_to_disk_if_values_changed,
+from utils import (
+    download_recommender_json,
+    get_recommender_url,
+    get_session_id,
+    get_steam_id,
 )
-from utils import get_recommender_url, get_session_id, get_steam_id
 
 
 def get_recommender_tags_url(steam_id=None):
@@ -27,28 +26,14 @@ def get_recommender_tags_request_params():
 def download_recommender_tags():
     url = get_recommender_tags_url()
     params = get_recommender_tags_request_params()
-    cookies = get_cookie_dict()
 
-    response = requests.get(url, params=params, cookies=cookies)
-
-    if response.status_code == 200:
-        result = response.json()
-
-        jar = dict(response.cookies)
-        update_and_save_cookie_to_disk_if_values_changed(cookies, jar)
-    else:
-        print(
-            f'Download of tags failed with status code {response.status_code}.',
-        )
-        result = None
+    result = download_recommender_json(url, params)
 
     return result
 
 
 def main():
-    result = download_recommender_tags()
-
-    return
+    return download_recommender_tags()
 
 
 if __name__ == '__main__':
